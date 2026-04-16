@@ -27,8 +27,7 @@
 		<webservices.restVersion>2.29.0</webservices.restVersion>
 		<bedmanagementVersion>5.13.0</bedmanagementVersion>
 		<javaxServletVersion>4.0.1</javaxServletVersion>
-		<openmrsAtomfeedVersion>2.6.2</openmrsAtomfeedVersion>
-		<atomfeed.version>1.10.1</atomfeed.version>
+		<eventoutbox.version>1.0.0-SNAPSHOT</eventoutbox.version>
 	</properties>
 	
 	<dependencies>
@@ -51,18 +50,6 @@
 					<artifactId>servlet-api</artifactId>
 				</exclusion>
 			</exclusions>
-		</dependency>
-		<dependency>
-			<groupId>org.ict4h.openmrs</groupId>
-			<artifactId>openmrs-atomfeed-common</artifactId>
-			<version>${openmrsAtomfeedVersion}</version>
-			<scope>provided</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.ict4h</groupId>
-			<artifactId>atomfeed-server</artifactId>
-			<version>${atomfeed.version}</version>
-			<scope>provided</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.openmrs.web</groupId>
@@ -109,6 +96,12 @@
 			<artifactId>bedmanagement-api</artifactId>
 			<version>${bedmanagementVersion}</version>
 			<type>jar</type>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.bahmni.module</groupId>
+			<artifactId>eventoutbox-api</artifactId>
+			<version>${eventoutbox.version}</version>
 			<scope>provided</scope>
 		</dependency>
 	</dependencies>

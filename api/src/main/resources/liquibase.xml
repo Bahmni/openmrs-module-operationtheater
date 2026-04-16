@@ -387,4 +387,78 @@
             <column name="description" value="URL pattern to use for published surgical appointment events. Default is /openmrs/ws/rest/v1/surgicalAppointment/{uuid}?v=full. If you change default value, please add your custom implementation for the given URL"/>
         </insert>
     </changeSet>
+
+    <!-- ===== eventoutbox migration: rename atomfeed global properties ===== -->
+
+    <changeSet id="operationtheater-202405011000" author="Lingeswaran">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM global_property WHERE property = 'eventoutbox.publish.eventsForSurgicalBlockChange'
+            </sqlCheck>
+        </preConditions>
+        <comment>Migrate atomfeed surgical block events switch property to eventoutbox prefix</comment>
+        <sql>
+            INSERT INTO global_property(`property`, `property_value`, `description`, `uuid`)
+            VALUES (
+                'eventoutbox.publish.eventsForSurgicalBlockChange',
+                IFNULL(NULLIF((SELECT pv FROM (SELECT property_value AS pv FROM global_property WHERE property = 'atomfeed.publish.eventsForSurgicalBlockChange' LIMIT 1) AS t), ''), 'true'),
+                'Publish events for surgical block change',
+                UUID()
+            );
+        </sql>
+    </changeSet>
+
+    <changeSet id="operationtheater-202405011001" author="Lingeswaran">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM global_property WHERE property = 'eventoutbox.event.urlPatternForSurgicalBlock'
+            </sqlCheck>
+        </preConditions>
+        <comment>Migrate atomfeed surgical block URL pattern property to eventoutbox prefix</comment>
+        <sql>
+            INSERT INTO global_property(`property`, `property_value`, `description`, `uuid`)
+            VALUES (
+                'eventoutbox.event.urlPatternForSurgicalBlock',
+                IFNULL(NULLIF((SELECT pv FROM (SELECT property_value AS pv FROM global_property WHERE property = 'atomfeed.event.urlPatternForSurgicalBlock' LIMIT 1) AS t), ''), '/openmrs/ws/rest/v1/surgicalBlock/{uuid}?v=full'),
+                'URL pattern for surgical block events. Use {uuid} as placeholder for surgical block UUID.',
+                UUID()
+            );
+        </sql>
+    </changeSet>
+
+    <changeSet id="operationtheater-202405011002" author="Lingeswaran">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM global_property WHERE property = 'eventoutbox.publish.eventsForSurgicalAppointmentChange'
+            </sqlCheck>
+        </preConditions>
+        <comment>Migrate atomfeed surgical appointment events switch property to eventoutbox prefix</comment>
+        <sql>
+            INSERT INTO global_property(`property`, `property_value`, `description`, `uuid`)
+            VALUES (
+                'eventoutbox.publish.eventsForSurgicalAppointmentChange',
+                IFNULL(NULLIF((SELECT pv FROM (SELECT property_value AS pv FROM global_property WHERE property = 'atomfeed.publish.eventsForSurgicalAppointmentChange' LIMIT 1) AS t), ''), 'true'),
+                'Publish events for surgical appointment change',
+                UUID()
+            );
+        </sql>
+    </changeSet>
+
+    <changeSet id="operationtheater-202405011003" author="Lingeswaran">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM global_property WHERE property = 'eventoutbox.event.urlPatternForSurgicalAppointment'
+            </sqlCheck>
+        </preConditions>
+        <comment>Migrate atomfeed surgical appointment URL pattern property to eventoutbox prefix</comment>
+        <sql>
+            INSERT INTO global_property(`property`, `property_value`, `description`, `uuid`)
+            VALUES (
+                'eventoutbox.event.urlPatternForSurgicalAppointment',
+                IFNULL(NULLIF((SELECT pv FROM (SELECT property_value AS pv FROM global_property WHERE property = 'atomfeed.event.urlPatternForSurgicalAppointment' LIMIT 1) AS t), ''), '/openmrs/ws/rest/v1/surgicalAppointment/{uuid}?v=full'),
+                'URL pattern for surgical appointment events. Use {uuid} as placeholder for surgical appointment UUID.',
+                UUID()
+            );
+        </sql>
+    </changeSet>
 </databaseChangeLog>
