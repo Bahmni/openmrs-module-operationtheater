@@ -11,7 +11,7 @@
 	<packaging>jar</packaging>
 	<name>Operation Theater API</name>
 	<description>API project for the Operation Theater module</description>
-	
+
 	<dependencyManagement>
 		<dependencies>
 			<dependency>
